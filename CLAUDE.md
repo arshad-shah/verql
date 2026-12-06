@@ -67,7 +67,6 @@ pnpm build            # Build for production (electron-vite build)
 pnpm test             # Run all tests (vitest run)
 pnpm test -- --run tests/unit/foo.test.ts  # Run a single test file
 pnpm storybook        # Start Storybook on port 6006
-pnpm postinstall      # Rebuild native modules (better-sqlite3)
 ```
 
 ### Local test databases

@@ -10,6 +10,7 @@ import { UIRegistryImpl } from '../plugins/sdk/ui-registry'
 import { CompletionRegistryImpl } from '../plugins/sdk/completion-registry'
 import { CommandRegistryImpl } from '../plugins/sdk/command-registry'
 import type { IpcContext, Handle } from './context'
+import { dialogDefaultPath, rememberDialogPath } from './dialog-location'
 
 export interface PluginsHandlerDeps {
   uiRegistry: UIRegistryImpl
@@ -128,10 +129,12 @@ export function registerPluginHandlers(
   handle(IPC_CHANNELS.PLUGINS_OPEN_INSTALL_DIALOG, async () => {
     const result = await dialog.showOpenDialog({
       title: 'Select Plugin',
+      defaultPath: dialogDefaultPath(),
       properties: ['openFile', 'openDirectory'],
       filters: [{ name: 'Plugin Archive', extensions: ['zip'] }]
     })
     if (result.canceled || result.filePaths.length === 0) return null
+    rememberDialogPath(result.filePaths[0])
     return result.filePaths[0]
   })
 
