@@ -87,8 +87,8 @@ Redis
 - **Developed by / Published by**: `Arshad Shah`
 
 ## Store URLs
-- **Website**: `https://verql.arshadshah.com`
-- **Privacy policy**: `https://verql.arshadshah.com/privacy`
+- **Website**: `https://docs.arshadshah.com/verql/`
+- **Privacy policy**: `https://docs.arshadshah.com/verql/privacy/`
 - **Support contact info**: `https://github.com/arshad-shah/verql/issues`
 
 ## Properties / declarations

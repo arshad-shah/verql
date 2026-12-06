@@ -12,7 +12,7 @@
   "bugs": {
     "url": "https://github.com/arshad-shah/verql/issues"
   },
-  "homepage": "https://verql.arshadshah.com",
+  "homepage": "https://docs.arshadshah.com/verql/",
   "main": "./out/main/index.js",
   "scripts": {
     "dev": "node scripts/dev.mjs",

@@ -20,8 +20,8 @@ import { editorRegistry } from '@/stores/editor'
 import { tabActions, requestCloseTab } from '@/stores/tab-actions'
 import { ipc } from '@/platform/client'
 
-const GUIDE_URL = 'https://verql.arshadshah.com/guide/'
-const SDK_URL = 'https://verql.arshadshah.com/plugins/sdk/'
+const GUIDE_URL = 'https://docs.arshadshah.com/verql/guide/'
+const SDK_URL = 'https://docs.arshadshah.com/verql/plugins/sdk/'
 const ISSUES_URL = 'https://github.com/arshad-shah/verql/issues'
 
 export type MenuItemDef =
