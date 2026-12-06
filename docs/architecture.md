@@ -237,9 +237,9 @@ persists it. Full detail in [ai.md](./ai.md).
   macOS `.dmg`, Windows MSIX/appx → Microsoft Store, Linux AppImage).
 - **Testing:** Vitest with two projects (`vitest.config.ts`) — `unit` (jsdom,
   `tests/unit/`) and `storybook` (Playwright browser, validates stories +
-  accessibility). `better-sqlite3` is rebuilt for Electron's ABI on install, so
-  the SQLite adapter unit tests need `pnpm rebuild better-sqlite3` to run under
-  system Node (see the README).
+  accessibility). `better-sqlite3` is a Node-API addon with prebuilt
+  binaries, so the SQLite adapter unit tests run under system Node with the
+  same install the app uses.
 - **Versioning:** Changesets — every user-visible change adds one.
 
 ## Directory map

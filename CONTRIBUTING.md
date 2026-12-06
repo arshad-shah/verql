@@ -11,21 +11,15 @@ Be kind, be specific, be patient.
 ## Development setup
 
 ```bash
-pnpm install      # rebuilds better-sqlite3 for Electron's ABI as part of postinstall
+pnpm install      # no native compile step needed
 pnpm dev          # launches Electron + Vite with HMR
-pnpm test         # runs the unit project (Vitest). See note on better-sqlite3 below.
+pnpm test         # runs the unit project (Vitest)
 pnpm exec tsc -b  # typecheck
 ```
 
-`better-sqlite3` is built for Electron's Node ABI by `electron-rebuild`
-(postinstall). The unit tests run under your host Node, which is a
-different ABI. Before running `pnpm test` locally:
-
-```bash
-pnpm rebuild better-sqlite3
-```
-
-CI already handles this in `.github/workflows/ci.yml`.
+`better-sqlite3` (v13+) is a Node-API addon that ships prebuilt binaries in
+the package, so the same binary loads under Electron (`pnpm dev`) and under
+your host Node (`pnpm test`). There is no Electron/Node ABI rebuild to do.
 
 ## How to contribute
 

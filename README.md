@@ -61,9 +61,8 @@ pnpm install
 pnpm dev
 ```
 
-The first install rebuilds `better-sqlite3` against Electron's Node ABI.
-To run the unit tests under your system Node, run `pnpm rebuild
-better-sqlite3` once to swap the binding back, then `pnpm test`.
+`better-sqlite3` ships prebuilt Node-API binaries, so the same install
+runs both the app (`pnpm dev`) and the unit tests (`pnpm test`).
 
 ## Architecture
 

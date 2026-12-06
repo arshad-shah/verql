@@ -41,12 +41,6 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # The postinstall script rebuilds better-sqlite3 for Electron's ABI.
-      # The unit (jsdom/Node) project runs under Node, so rebuild against the
-      # host Node ABI before invoking vitest.
-      - name: Rebuild native modules for Node
-        run: pnpm rebuild better-sqlite3
-
       # `pnpm test:coverage` runs BOTH the unit (jsdom) and storybook (Chromium
       # via Playwright) projects and merges their coverage, so the runner needs
       # the Playwright browser + its system libraries.

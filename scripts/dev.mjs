@@ -6,6 +6,14 @@
 // UTF-8 before the dev server starts, fixing all subsequent output. On macOS /
 // Linux there's nothing to do — we just spawn electron-vite straight through.
 import { spawn, spawnSync } from 'node:child_process'
+import { createRequire } from 'node:module'
+
+// Since Electron 42 the `electron` package no longer downloads its binary in a
+// postinstall script; it downloads on first use, when the package is
+// required. electron-vite only reads `node_modules/electron/path.txt` and
+// fails with "Electron uninstall" if it is missing, so resolve the package
+// once here to fetch the binary on a fresh install.
+createRequire(import.meta.url)('electron')
 
 if (process.platform === 'win32') {
   // chcp.com sets the console output code page for the whole attached console,

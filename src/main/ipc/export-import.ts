@@ -7,6 +7,7 @@ import type { ExporterRegistry } from '../plugins/sdk/exporter-registry'
 import type { ImporterRegistry } from '../plugins/sdk/importer-registry'
 import { importCsvToTable } from '../plugins/sdk/csv-into-table'
 import type { IpcContext, Handle } from './context'
+import { dialogDefaultPath, rememberDialogPath } from './dialog-location'
 
 interface RegistryDeps {
   exporterRegistry: ExporterRegistry
@@ -103,10 +104,11 @@ export function registerExportImportHandlers(
     })
 
     const { filePath, canceled } = await dialog.showSaveDialog({
-      defaultPath: `${safeFileName(tableName)}.${exporter.extension}`,
+      defaultPath: dialogDefaultPath(`${safeFileName(tableName)}.${exporter.extension}`),
       filters: [{ name: exporter.displayName, extensions: [exporter.extension] }]
     })
     if (canceled || !filePath) return { cancelled: true as const }
+    rememberDialogPath(filePath)
     fs.writeFileSync(filePath, content)
     return { filePath }
   })
@@ -126,10 +128,11 @@ export function registerExportImportHandlers(
     })
 
     const { filePath, canceled } = await dialog.showSaveDialog({
-      defaultPath: `query-result.${exporter.extension}`,
+      defaultPath: dialogDefaultPath(`query-result.${exporter.extension}`),
       filters: [{ name: exporter.displayName, extensions: [exporter.extension] }]
     })
     if (canceled || !filePath) return { cancelled: true as const }
+    rememberDialogPath(filePath)
     fs.writeFileSync(filePath, content)
     return { filePath }
   })
@@ -141,10 +144,12 @@ export function registerExportImportHandlers(
     const connectionType = profile?.type ?? ''
 
     const { filePaths, canceled } = await dialog.showOpenDialog({
+      defaultPath: dialogDefaultPath(),
       filters: [{ name: 'CSV', extensions: ['csv', 'tsv'] }],
       properties: ['openFile']
     })
     if (canceled || filePaths.length === 0) return { cancelled: true as const }
+    rememberDialogPath(filePaths[0])
 
     const importer = importerRegistry.findByExtension('csv', connectionType)
     if (!importer) {
@@ -190,10 +195,12 @@ export function registerExportImportHandlers(
     const connectionType = profile?.type ?? ''
 
     const { filePaths, canceled } = await dialog.showOpenDialog({
+      defaultPath: dialogDefaultPath(),
       filters: [{ name: 'SQL', extensions: ['sql'] }],
       properties: ['openFile']
     })
     if (canceled || filePaths.length === 0) return { cancelled: true as const }
+    rememberDialogPath(filePaths[0])
 
     const importer = importerRegistry.findByExtension('sql', connectionType)
     if (!importer) {

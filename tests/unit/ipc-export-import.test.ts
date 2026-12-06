@@ -21,6 +21,7 @@ vi.mock('fs', () => ({
 }))
 
 import { registerExportImportHandlers } from '../../src/main/ipc/export-import'
+import { resetDialogLocation } from '../../src/main/ipc/dialog-location'
 import { ExporterRegistryImpl } from '../../src/main/plugins/sdk/exporter-registry'
 import { ImporterRegistryImpl } from '../../src/main/plugins/sdk/importer-registry'
 import { IPC_CHANNELS } from '../../shared/ipc'
@@ -65,6 +66,9 @@ function buildHarness(opts: {
 
 beforeEach(() => {
   vi.clearAllMocks()
+  // Dialogs remember the last-picked folder for the session; start each test
+  // without one so the default-filename assertions see the bare name.
+  resetDialogLocation()
   showSaveDialogMock.mockResolvedValue({ canceled: false, filePath: '/tmp/out.csv' })
   showOpenDialogMock.mockResolvedValue({ canceled: false, filePaths: ['/tmp/in.csv'] })
 })
