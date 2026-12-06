@@ -1,5 +1,11 @@
 # @verql/plugin-sdk
 
+## 0.11.2
+
+### Patch Changes
+
+- [#291](https://github.com/arshad-shah/verql/pull/291) [`0eec4e4`](https://github.com/arshad-shah/verql/commit/0eec4e44b61266f88f060a13b143a5d9730e96b2) Thanks [@arshad-shah](https://github.com/arshad-shah)! - Documentation moved to https://docs.arshadshah.com/verql/. The in-app Help, About, Welcome and What's New links, the `homepage` fields and the READMEs now point there (the old verql.arshadshah.com addresses redirect).
+
 ## 0.11.1
 
 ### Patch Changes
