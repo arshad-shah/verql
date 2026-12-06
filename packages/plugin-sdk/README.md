@@ -1,6 +1,6 @@
 # Verql Plugin SDK (`@verql/plugin-sdk`)
 
-The public package third-party developers install to build a [Verql](https://verql.arshadshah.com)
+The public package third-party developers install to build a [Verql](https://docs.arshadshah.com/verql/)
 plugin. It ships the **types**, **pure helpers**, and the **capability model** a
 plugin codes against — everything you need to author a driver, exporter, theme,
 AI provider, panel, or tool without a checkout of the Verql repo.
@@ -11,15 +11,15 @@ npm install @verql/plugin-sdk
 ```
 
 - **New to plugins?** Start with the
-  [getting-started guide](https://verql.arshadshah.com/plugins/sdk/getting-started/)
+  [getting-started guide](https://docs.arshadshah.com/verql/plugins/sdk/getting-started/)
   for a minimal end-to-end plugin.
 - **Reference for every contribution surface** (driver, exporter, importer,
   formatter, type mapper, theme, panel, command, AI provider, tool, …) lives in
-  the [plugin guide](https://verql.arshadshah.com/plugins/). That doc is the
+  the [plugin guide](https://docs.arshadshah.com/verql/plugins/). That doc is the
   canonical catalogue; this package is how you consume those surfaces from
   outside the repo.
 - **Security & permissions:** read the
-  [plugin security model](https://verql.arshadshah.com/plugins/security/)
+  [plugin security model](https://docs.arshadshah.com/verql/plugins/security/)
   before you reach for `keyring`, `connections`, or `ipc`.
 
 ## What's in the package
@@ -45,7 +45,7 @@ optional adapter methods), not by the host special-casing its type:
 - `parseQueryPlan(result)` on the adapter — parse EXPLAIN output into a `PlanNode` tree for the Query Plan view.
 - plus `sqlDialect`, `quoteChar`, `placeholderStyle`, `editorLanguage`, `defaultSchemaCandidates`, `session`, `explain`, …
 
-See the [plugin guide](https://verql.arshadshah.com/plugins/) for the full driver example.
+See the [plugin guide](https://docs.arshadshah.com/verql/plugins/) for the full driver example.
 
 ### What's deliberately *not* exported
 
@@ -62,8 +62,8 @@ Verql loads plugins from `userData/plugins/`. Each plugin is a folder with a
 keyword) and a compiled `main` entry that exports `activate(ctx)`. The
 `permissions` array in the manifest declares the sensitive capabilities you
 need — see the
-[getting-started guide](https://verql.arshadshah.com/plugins/sdk/getting-started/)
-and the [security model](https://verql.arshadshah.com/plugins/security/).
+[getting-started guide](https://docs.arshadshah.com/verql/plugins/sdk/getting-started/)
+and the [security model](https://docs.arshadshah.com/verql/plugins/security/).
 
 ## Versioning
 
@@ -73,7 +73,7 @@ tags, the SDK on `sdk-v*` tags.
 
 ## Links
 
-- [Documentation](https://verql.arshadshah.com)
+- [Documentation](https://docs.arshadshah.com/verql/)
 - [Source & issues](https://github.com/arshad-shah/verql)
 
 ## License

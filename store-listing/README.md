@@ -39,7 +39,7 @@ store-listing/
 
 ## Required URLs (used by every store)
 
-- Website / homepage: <https://verql.arshadshah.com>
-- Privacy policy: <https://verql.arshadshah.com/privacy>
-- Terms & conditions: <https://verql.arshadshah.com/terms>
+- Website / homepage: <https://docs.arshadshah.com/verql/>
+- Privacy policy: <https://docs.arshadshah.com/verql/privacy/>
+- Terms & conditions: <https://docs.arshadshah.com/verql/terms/>
 - Support: <https://github.com/arshad-shah/verql/issues>

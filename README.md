@@ -6,13 +6,14 @@ database driver, import/export format, theme, and AI integration ships
 as a bundled plugin.
 
 > The contribution surfaces (plugin APIs, IPC channels) are documented at
-> **[verql.arshadshah.com](https://verql.arshadshah.com)**.
+> **[docs.arshadshah.com/verql](https://docs.arshadshah.com/verql/)**.
 
-📚 **Documentation:** **[verql.arshadshah.com](https://verql.arshadshah.com)** —
-a [user guide](https://verql.arshadshah.com/guide/) for everyday use and
-[developer docs](https://verql.arshadshah.com/develop/architecture/) for the
-architecture and [plugin SDK](https://verql.arshadshah.com/plugins/). The site
-is built from [`docs/`](./docs/); its source lives in [`site/`](./site/).
+📚 **Documentation:** **[docs.arshadshah.com/verql](https://docs.arshadshah.com/verql/)** —
+a [user guide](https://docs.arshadshah.com/verql/guide/) for everyday use and
+[developer docs](https://docs.arshadshah.com/verql/develop/architecture/) for the
+architecture and [plugin SDK](https://docs.arshadshah.com/verql/plugins/). The site
+is built in the [arshad-shah/docs](https://github.com/arshad-shah/docs) repo from
+the design docs in [`docs/`](./docs/).
 
 ![CI](https://github.com/arshad-shah/verql/actions/workflows/ci.yml/badge.svg)
 
@@ -72,9 +73,9 @@ and the plugin host. Everything dialect-specific lives in a plugin under
 process through typed IPC channels declared in `shared/ipc.ts`.
 
 To add a new database type, file format, AI provider, or UI panel: write
-a plugin. See [Writing Plugins](https://verql.arshadshah.com/plugins/).
+a plugin. See [Writing Plugins](https://docs.arshadshah.com/verql/plugins/).
 
-To add or change an IPC channel: see [IPC channels](https://verql.arshadshah.com/develop/ipc/).
+To add or change an IPC channel: see [IPC channels](https://docs.arshadshah.com/verql/develop/ipc/).
 
 ## Contributing
 

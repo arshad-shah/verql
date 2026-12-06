@@ -97,9 +97,9 @@ See [`assets.md`](./assets.md) for the exact sizes each store needs.
 
 ## URLs
 
-- Website: <https://verql.arshadshah.com>
-- Docs / user guide: <https://verql.arshadshah.com/guide/>
-- Privacy: <https://verql.arshadshah.com/privacy>
-- Terms: <https://verql.arshadshah.com/terms>
+- Website: <https://docs.arshadshah.com/verql/>
+- Docs / user guide: <https://docs.arshadshah.com/verql/guide/>
+- Privacy: <https://docs.arshadshah.com/verql/privacy/>
+- Terms: <https://docs.arshadshah.com/verql/terms/>
 - Support / issues: <https://github.com/arshad-shah/verql/issues>
 - Source: <https://github.com/arshad-shah/verql>

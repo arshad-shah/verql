@@ -108,7 +108,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     ],
     links: [
       { label: 'whatsNew.links.changelog', url: 'https://github.com/arshad-shah/verql/blob/main/CHANGELOG.md' },
-      { label: 'whatsNew.links.userGuide', url: 'https://verql.arshadshah.com/guide/' },
+      { label: 'whatsNew.links.userGuide', url: 'https://docs.arshadshah.com/verql/guide/' },
     ],
   },
   {
@@ -147,7 +147,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     ],
     links: [
       { label: 'whatsNew.links.changelog', url: 'https://github.com/arshad-shah/verql/blob/main/CHANGELOG.md' },
-      { label: 'whatsNew.links.userGuide', url: 'https://verql.arshadshah.com/guide/' },
+      { label: 'whatsNew.links.userGuide', url: 'https://docs.arshadshah.com/verql/guide/' },
     ],
   },
   {
@@ -174,7 +174,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       },
     ],
     links: [
-      { label: 'whatsNew.links.userGuide', url: 'https://verql.arshadshah.com/guide/' },
+      { label: 'whatsNew.links.userGuide', url: 'https://docs.arshadshah.com/verql/guide/' },
       { label: 'whatsNew.links.changelog', url: 'https://github.com/arshad-shah/verql/blob/main/CHANGELOG.md' },
     ],
   },
@@ -202,7 +202,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
       },
     ],
     links: [
-      { label: 'whatsNew.links.sdkDocs', url: 'https://verql.arshadshah.com/plugins/sdk/' },
+      { label: 'whatsNew.links.sdkDocs', url: 'https://docs.arshadshah.com/verql/plugins/sdk/' },
       { label: 'whatsNew.links.changelog', url: 'https://github.com/arshad-shah/verql/blob/main/CHANGELOG.md' },
     ],
   },
@@ -243,7 +243,7 @@ export const RELEASE_NOTES: ReleaseNote[] = [
     ],
     links: [
       { label: 'whatsNew.links.changelog', url: 'https://github.com/arshad-shah/verql/blob/main/CHANGELOG.md' },
-      { label: 'whatsNew.links.userGuide', url: 'https://verql.arshadshah.com/guide/' },
+      { label: 'whatsNew.links.userGuide', url: 'https://docs.arshadshah.com/verql/guide/' },
     ],
   },
 ]

@@ -11,11 +11,10 @@
  *   build/icon*.png .icns .ico            platform icons (rasterised)
  *   build/icons/**                        Linux png set electron-builder picks up
  *   build/appx/**                         Microsoft Store tiles — upload-ready
- *   site/src/assets/*.svg, site/public/favicon.svg
  *
  * Everything below is generated. The ONLY place to change the mark is mark.mjs —
- * that's what stops the app and the site drifting apart, which is exactly how
- * the site ended up shipping the retired logo.
+ * that's what stops the app's assets drifting apart. (The docs site now lives in
+ * the arshad-shah/docs repo: https://docs.arshadshah.com/verql/.)
  */
 import { writeFileSync, mkdirSync, readFileSync, existsSync, mkdtempSync, rmSync } from 'fs'
 import { execFileSync } from 'child_process'
@@ -27,9 +26,8 @@ import { buildMark, TILE_LIGHT, TILE_DARK_DEF } from './mark.mjs'
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const CHECK = process.argv.includes('--check')
 // The PNG rasters feed electron-builder (app icons, Store tiles) and need the
-// rsvg-convert binary. The docs site consumes only the SVGs, and its build
-// environment (Cloudflare Pages) has no librsvg — so its prebuild passes
-// --svg-only to emit the SVGs and skip rasterisation entirely.
+// rsvg-convert binary. --svg-only emits the SVGs and skips rasterisation, for
+// environments without librsvg.
 const SVG_ONLY = process.argv.includes('--svg-only')
 
 const written = []
@@ -122,15 +120,6 @@ emit('build/icon-light.svg', tileSvg('light'))
     inline + '\n        ' + html.slice(b)
   emit(rel, next)
 }
-
-// ── 3 · Site (generated — this is what stops the site drifting) ──────────────
-emit('site/src/assets/verql-mark-color.svg', buildMark('color', { comment: 'Verql mark — full colour.' }))
-emit('site/src/assets/verql-mark-mono-light.svg', buildMark('mono-light', { comment: 'Verql mark — frost silhouette, for dark surfaces.' }))
-emit('site/src/assets/verql-mark-mono-dark.svg', buildMark('mono-dark', { comment: 'Verql mark — midnight silhouette, for light surfaces.' }))
-emit('site/src/assets/verql-icon.svg', tileSvg('dark'))
-emit('site/public/favicon.svg', tileSvg('dark'))
-emit('site/src/assets/verql-logo-dark.svg', buildMark('mono-light', { comment: 'Verql site header mark, for the dark header.' }))
-emit('site/src/assets/verql-logo-light.svg', buildMark('mono-dark', { comment: 'Verql site header mark, for the light header.' }))
 
 // ── 4 · Rasters ──────────────────────────────────────────────────────────────
 if (!CHECK && !SVG_ONLY) {
