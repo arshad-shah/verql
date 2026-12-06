@@ -113,6 +113,11 @@ overrides:
   #     the v8 `input` option. Drop the override and the patch once node-gyp
   #     and app-builder-lib depend on tar 8 themselves.
   tar@<8.0.2: '^8.0.2'
+  # Not a security fix: nan <2.28 does not compile against Electron 43's V8
+  # (v8::External::New/Value gained an ExternalPointerTypeTag argument). It is
+  # the C++ shim used by ssh2's optional crypto binding and by cpu-features,
+  # which electron-builder rebuilds for Electron at package time.
+  nan@<2.28.0: '^2.28.0'
   esbuild@<0.28.1: '>=0.28.1'
   # Bump vulnerable @babel/core to the patched 7.29.1+, but STAY IN 7.x (<8):
   # unbounded, pnpm resolves to Babel 8.x, whose `loadPartialConfig` requires a
