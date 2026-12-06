@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.8.2
+
+### Patch Changes
+
+- [#291](https://github.com/arshad-shah/verql/pull/291) [`0eec4e4`](https://github.com/arshad-shah/verql/commit/0eec4e44b61266f88f060a13b143a5d9730e96b2) Thanks [@arshad-shah](https://github.com/arshad-shah)! - Documentation moved to https://docs.arshadshah.com/verql/. The in-app Help, About, Welcome and What's New links, the `homepage` fields and the READMEs now point there (the old verql.arshadshah.com addresses redirect).
+
+- [#294](https://github.com/arshad-shah/verql/pull/294) [`5be67f6`](https://github.com/arshad-shah/verql/commit/5be67f6d170e31bd980a0c8ffea300318fc9a8c2) Thanks [@arshad-shah](https://github.com/arshad-shah)! - Security update: Verql now runs on Electron 43 (from 39), picking up the Chromium and Node.js security fixes Electron 39 no longer receives, and its bundled drivers and tooling move to patched releases (Snowflake driver 3.4, MySQL driver 3.22, better-sqlite3 13, MCP SDK 1.32, DOMPurify 3.5). File open and save dialogs still reopen in the folder you last used. On Linux, frameless Verql windows now get rounded corners where the desktop supports them.
+
 ## 1.8.1
 
 ### Patch Changes
